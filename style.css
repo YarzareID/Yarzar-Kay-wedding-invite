@@ -1,6 +1,7 @@
 /* =================================
-   BASE STYLES & FIXED GRADIENT BACKGROUND
+   BASE STYLES & FONT DEFINITION
    ================================= */
+
 /* =================================
    FONT FACE DEFINITION (ဖောင့် သတ်မှတ်ချက်)
    ================================= */
@@ -11,10 +12,13 @@
     font-weight: normal; 
     font-style: normal;
 }
-   body {
-    font-family: 'Pyidaungsu', sans-serif; 
+
+body {
+    /* ⭐⭐⭐ ပြင်ဆင်ချက်: 'Win' Font ကို Website တစ်ခုလုံးအတွက် သတ်မှတ်လိုက်သည် ⭐⭐⭐ */
+    font-family: 'Win', 'Pyidaungsu', sans-serif; 
     margin: 0;
     padding: 0;
+    
     background-image: linear-gradient(to bottom right, #68b9f7, hsl(160, 76%, 67%)); 
     background-attachment: fixed; 
     background-size: cover; 
@@ -53,7 +57,7 @@ body::after {
 /* Header အောက်က မင်္ဂလာဧည့်ခံပွဲ ဖိတ်ကြားလွှာ စာသား */
 .header-sub-title {
     /* ⭐ ပြင်ဆင်ချက်: 50px (အကြီးဆုံး) ⭐ */
-    font-size: 20px; 
+    font-size: 50px; /* 20px မှ 50px သို့ ပြောင်းလိုက်ပါပြီ */
     font-weight: 700;
     color: #2c3e50; 
     margin: 0 10px; 
@@ -62,8 +66,8 @@ body::after {
 
 /* Bird Icon စတိုင် */
 .bird-icon {
-    width: 160px; 
-    height: 160px; 
+    width: 70px; /* 160px မှ 70px သို့ ပြန်လည်ချိန်ညှိပါ */
+    height: 70px; /* 160px မှ 70px သို့ ပြန်လည်ချိန်ညှိပါ */
     background-image: url('image/birds_blur.png'); 
     background-size: cover; 
     background-position: center;
@@ -124,7 +128,7 @@ body::after {
 }
 
 .header-title p {
-    font-family: 'Pyidaungsu', sans-serif; 
+    font-family: 'Win', 'Pyidaungsu', sans-serif; /* ⭐ ပြင်ဆင်ချက်: 'Win' font ကို ထည့်သွင်းသည်။ ⭐ */
     font-size: 16px; 
     font-weight: 400;
 }
@@ -176,6 +180,7 @@ body::after {
     background: rgba(255, 255, 255, 0.5); 
     padding: 15px; 
     border-radius: 10px; 
+    font-family: 'Pyidaungsu', sans-serif;
     text-align: left; 
     margin-top: 20px;
 }
@@ -193,12 +198,12 @@ hr {
    GALLERY AND MAP STYLES
    ================================= */
 .gallery-title {
-    font-family: 'Pyidaungsu', sans-serif;
+    font-family: 'Win', 'Pyidaungsu', sans-serif; /* ⭐ ပြင်ဆင်ချက်: 'Win' font ကို ထည့်သွင်းသည်။ ⭐ */
     font-weight: 700;
     color: #d35400; 
     margin-top: 20px;
     margin-bottom: 15px;
-     text-shadow:
+    text-shadow:
         0 0 5px rgba(255, 255, 255, 0.836),
         0 0 15px rgba(247, 247, 247, 0.74),
         0 0 30px rgba(245, 245, 245, 0.733);
@@ -218,16 +223,16 @@ hr {
 
 .swiper-container {
     width: 100%;
-    max-width: 600px; /* Container ရဲ့ အကြီးဆုံးအကျယ်ကို ထိန်းချုပ်လိုက်သည် */
+    max-width: 600px; 
     max-height: 600px; 
     min-height: 250px; 
     border-radius: 12px;
-    margin: 40px auto; /* ⭐⭐⭐ margin: auto ဖြင့် အလယ်ဗဟို ရောက်စေသည်။ ⭐⭐⭐ */
+    margin: 40px auto; 
     overflow: hidden; 
 }
 .swiper-slide {
     display: flex;
-    justify-content: center; /* ⭐⭐⭐ ပုံကို Slide ထဲမှာ အလယ်ဗဟို ရောက်စေသည်။ ⭐⭐⭐ */
+    justify-content: center; 
     align-items: center;
     height: auto; 
     min-height: inherit; 
@@ -237,12 +242,8 @@ hr {
 .header-img, .swiper-img {
     max-width: 100%; 
     height: auto; 
-    /* ပုံရဲ့ ဒေါင်လိုက်အမြင့်ကို ကန့်သတ်လိုက်ခြင်း */
     max-height: 550px; 
-    
-    /* ⭐⭐⭐ ပုံရဲ့ အချိုးမပျက်စေဘဲ အလယ်ဗဟိုတွင် ထားရန် ⭐⭐⭐ */
     object-fit: contain; 
-    
     display: block;
     border-radius: 12px;
     
@@ -251,20 +252,6 @@ hr {
     -moz-user-select: none;
     -webkit-user-select: none;
     -ms-user-select: none;
-    -webkit-user-drag: none; 
-    pointer-events: none; 
-}
-
-/* Indicators Dots Styles (ကျန်တာ မပြောင်းလဲပါ) */
-/* ... */
-.header-img, .swiper-img {
-    max-width: 100%; 
-    height: auto; 
-    max-height: 550px; 
-    object-fit: contain; 
-    display: block;
-    border-radius: 12px;
-    user-select: none; 
     -webkit-user-drag: none; 
     pointer-events: none; 
 }
