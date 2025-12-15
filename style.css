@@ -1,0 +1,295 @@
+/* =================================
+   BASE STYLES & FIXED GRADIENT BACKGROUND
+   ================================= */
+/* =================================
+   FONT FACE DEFINITION (ဖောင့် သတ်မှတ်ချက်)
+   ================================= */
+@font-face {
+    font-family: 'Win'; /* ⭐ CSS မှာ သုံးမယ့် နာမည် ⭐ */
+    src: url('Win.TTF') format('truetype'); 
+    /* Win.TTF ဖိုင်ကို style.css နဲ့ တန်းတူမှာ ထားရပါမယ်။ */
+    font-weight: normal; 
+    font-style: normal;
+}
+   body {
+    font-family: 'Pyidaungsu', sans-serif; 
+    margin: 0;
+    padding: 0;
+    background-image: linear-gradient(to bottom right, #68b9f7, hsl(160, 76%, 67%)); 
+    background-attachment: fixed; 
+    background-size: cover; 
+    background-position: center;
+    display: flex;
+    justify-content: center;
+    min-height: 100vh;
+    z-index: -2;
+}
+
+/* body::after ဖြင့် နောက်ခံအလွှာ (birds_blur.png) */
+body::after {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('image/birds_blur.png'); 
+    background-size: cover;
+    background-position: center;
+    background-color: rgba(220, 220, 220, 0.4); 
+    filter: blur(3px) opacity(0.7); 
+    z-index: -1; 
+}
+
+/* ⭐⭐⭐ TITLE/HEADER STYLES ⭐⭐⭐ */
+.title-with-icons {
+    display: flex; 
+    justify-content: center; 
+    align-items: center; 
+    margin-top: 10px;
+    margin-bottom: 5px;
+}
+
+/* Header အောက်က မင်္ဂလာဧည့်ခံပွဲ ဖိတ်ကြားလွှာ စာသား */
+.header-sub-title {
+    /* ⭐ ပြင်ဆင်ချက်: 50px (အကြီးဆုံး) ⭐ */
+    font-size: 20px; 
+    font-weight: 700;
+    color: #2c3e50; 
+    margin: 0 10px; 
+    white-space: nowrap; 
+}
+
+/* Bird Icon စတိုင် */
+.bird-icon {
+    width: 160px; 
+    height: 160px; 
+    background-image: url('image/birds_blur.png'); 
+    background-size: cover; 
+    background-position: center;
+    background-repeat: no-repeat;
+    opacity: 0.8; 
+}
+
+.left-bird {
+    transform: scaleX(-1); 
+}
+
+/* =================================
+   RESPONSIVE CONTAINER (Glass Effect & Image Protection)
+   ================================= */
+.container {
+    width: 100%;
+    max-width: 600px; 
+    /* GLASS EFFECT */
+    background: linear-gradient(to bottom, rgba(89, 194, 255, 0.432), rgba(255, 145, 209, 0.171));
+    backdrop-filter: blur(30px);
+    -webkit-backdrop-filter: blur(20px);
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+    
+    text-align: center;
+    color: #333;
+    min-height: 100vh;
+    position: relative;
+    z-index: 0;
+    margin: 20px auto; 
+    padding-bottom: 20px;
+    -webkit-touch-callout: none; 
+}
+
+/* =================================
+   HEADER AND FANCY NAMES
+   ================================= */
+.header-img { 
+    width: 100%; 
+    height: auto; 
+    display: block; 
+    border-radius: 20px 20px 0 0; 
+}
+.header-title { padding: 25px 20px; }
+
+.header-title h1.fancy-name {
+    font-size: 60px;
+    font-family: 'Win', 'Pyidaungsu', sans-serif;
+    font-weight: 500;
+    color: #b95c05;
+    margin: 8px 0;
+
+    text-shadow:
+        0 0 5px rgba(255, 255, 255, 0.836),
+        0 0 15px rgba(247, 247, 247, 0.74),
+        0 0 30px rgba(245, 245, 245, 0.733);
+}
+
+.header-title p {
+    font-family: 'Pyidaungsu', sans-serif; 
+    font-size: 16px; 
+    font-weight: 400;
+}
+/* Heart Icon */
+.heart-icon {
+    width: 80px; 
+    height: 80px; 
+    margin: 8px auto; 
+    background-image: url('image/heart_icon.png'); 
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    display: block;
+}
+/* =================================
+   LAYOUT ELEMENTS & LINE SEPARATOR
+   ================================= */
+.content { 
+    padding: 20px 25px; 
+    line-height: 1.8; 
+    font-size: 16px; 
+    text-align: center; 
+}
+
+.wishes {
+    font-style: bold; 
+    color: #000000;
+    margin-bottom: 5px; 
+    margin-top: 5px;
+    font-size: 20px;
+    font-weight: 600; 
+}
+
+.invitation-highlight {
+    color: #c0392b; 
+    font-size: 30px; 
+    margin-top: 20px;
+    margin-bottom: 30px;
+    font-style: normal; 
+    font-weight: 700; 
+    
+    text-shadow:
+        0 0 5px rgba(255, 255, 255, 0.836),
+        0 0 15px rgba(247, 247, 247, 0.74),
+        0 0 30px rgba(245, 245, 245, 0.733);
+}
+
+.info-box {
+    background: rgba(255, 255, 255, 0.5); 
+    padding: 15px; 
+    border-radius: 10px; 
+    text-align: left; 
+    margin-top: 20px;
+}
+
+hr {
+    width: calc(100% - 40px); 
+    max-width: 400px; 
+    border-top: 1.5px solid #3498db; 
+    opacity: 0.8; 
+    border-bottom: none;
+    margin: 30px auto;
+}
+
+/* =================================
+   GALLERY AND MAP STYLES
+   ================================= */
+.gallery-title {
+    font-family: 'Pyidaungsu', sans-serif;
+    font-weight: 700;
+    color: #d35400; 
+    margin-top: 20px;
+    margin-bottom: 15px;
+     text-shadow:
+        0 0 5px rgba(255, 255, 255, 0.836),
+        0 0 15px rgba(247, 247, 247, 0.74),
+        0 0 30px rgba(245, 245, 245, 0.733);
+}
+
+.map-link {
+    display: inline-block;
+    background-color: #1321e7; 
+    color: white; 
+    padding: 10px 20px;
+    text-decoration: none;
+    border-radius: 5px;
+    font-size: 16px;
+    margin-bottom: 30px;
+    margin-top: 15px;
+}
+
+.swiper-container {
+    width: 100%;
+    max-width: 600px; /* Container ရဲ့ အကြီးဆုံးအကျယ်ကို ထိန်းချုပ်လိုက်သည် */
+    max-height: 600px; 
+    min-height: 250px; 
+    border-radius: 12px;
+    margin: 40px auto; /* ⭐⭐⭐ margin: auto ဖြင့် အလယ်ဗဟို ရောက်စေသည်။ ⭐⭐⭐ */
+    overflow: hidden; 
+}
+.swiper-slide {
+    display: flex;
+    justify-content: center; /* ⭐⭐⭐ ပုံကို Slide ထဲမှာ အလယ်ဗဟို ရောက်စေသည်။ ⭐⭐⭐ */
+    align-items: center;
+    height: auto; 
+    min-height: inherit; 
+}
+
+/* ⭐⭐ Image Protection & Sizing ⭐⭐ */
+.header-img, .swiper-img {
+    max-width: 100%; 
+    height: auto; 
+    /* ပုံရဲ့ ဒေါင်လိုက်အမြင့်ကို ကန့်သတ်လိုက်ခြင်း */
+    max-height: 550px; 
+    
+    /* ⭐⭐⭐ ပုံရဲ့ အချိုးမပျက်စေဘဲ အလယ်ဗဟိုတွင် ထားရန် ⭐⭐⭐ */
+    object-fit: contain; 
+    
+    display: block;
+    border-radius: 12px;
+    
+    /* Image Protection */
+    user-select: none; 
+    -moz-user-select: none;
+    -webkit-user-select: none;
+    -ms-user-select: none;
+    -webkit-user-drag: none; 
+    pointer-events: none; 
+}
+
+/* Indicators Dots Styles (ကျန်တာ မပြောင်းလဲပါ) */
+/* ... */
+.header-img, .swiper-img {
+    max-width: 100%; 
+    height: auto; 
+    max-height: 550px; 
+    object-fit: contain; 
+    display: block;
+    border-radius: 12px;
+    user-select: none; 
+    -webkit-user-drag: none; 
+    pointer-events: none; 
+}
+
+/* MAP STYLES */
+.map-container {
+    padding: 0 20px 20px 20px;
+}
+.map-container iframe {
+    width: 100%;
+    height: 300px;
+    border: 0;
+    border-radius: 10px;
+}
+
+/* =================================
+   FADE-IN ANIMATION STATES
+   ================================= */
+.scroll-fade {
+    opacity: 0; 
+    transform: translateY(20px); 
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out; 
+    transition-delay: 0.1s;
+}
+.scroll-fade.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
